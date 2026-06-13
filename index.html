@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Swarna Dhanya — A Legacy of Golden Harvests</title>
+  <meta name="description" content="Swarna Dhanya — Premium rice varieties from the golden harvests of India" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="Swarna Dhanya" />
+  <meta property="og:description" content="A Legacy of Golden Harvests" />
+  <meta property="og:image"       content="assets/images/meta-image.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Swarna Dhanya" />
+  <meta name="twitter:description" content="A Legacy of Golden Harvests" />
+  <meta name="twitter:image"       content="assets/images/meta-image.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/logo-web.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <!-- ══ Scroll Progress Bar ════════════════════════════════════ -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ══ Custom Cursor ════════════════════════════════════════ -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ══ Preloader ══════════════════════════════════════════ -->
+  <div id="preloader" role="status" aria-label="Loading">
+    <img class="preloader__logo" src="assets/images/logo-web.png" alt="Swarna Dhanya" />
+    <div class="preloader__bar-track">
+      <div class="preloader__bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- ══ Navbar ═════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#hero" class="navbar-brand">
+        <img src="assets/images/logo-web.png" alt="Swarna Dhanya" class="navbar-logo" />
+        <span class="navbar-brand-text">SWARNA DHANYA</span>
+      </a>
+
+      <button class="navbar-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="navbar-links" id="navLinks">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#inquiry">Inquiry</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="login-btn" id="loginBtn" aria-label="Login">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="login-btn-text" id="loginBtnText">Login</span>
+      </button>
+      <div class="login-dropdown" id="loginDropdown" style="display:none;">
+        <div class="login-dropdown-phone" id="loginDropdownPhone"></div>
+        <button class="login-dropdown-logout" id="loginLogoutBtn">Logout</button>
+      </div>
+
+      <button class="cart-btn" id="cartBtn" aria-label="View cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══ Cart Sidebar ═══════════════════════════════════════ -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <!-- Header -->
+    <div class="cart-sidebar-header">
+      <div class="cart-header-left">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <h3>Your Cart</h3>
+        <span class="cart-header-count" id="cartHeaderCount"></span>
+      </div>
+      <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+    </div>
+
+    <!-- Scrollable content area -->
+    <div class="cart-scroll-area">
+
+      <!-- Cart Items -->
+      <div class="cart-sidebar-body" id="cartBody">
+        <p class="cart-empty">Your cart is empty</p>
+      </div>
+
+      <!-- Footer (address, coupon, fees, payment) -->
+      <div class="cart-sidebar-footer" id="cartFooter" style="display:none;">
+
+        <!-- Section: Delivery Address -->
+        <div class="cart-section">
+          <div class="cart-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Delivery Address
+            <button class="cart-address-detect" id="btnDetectLocation" title="Auto-detect location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+              Detect
+            </button>
+          </div>
+          <div class="cart-section-body">
+            <div class="cart-address-saved" id="savedAddress" style="display:none;">
+              <div class="cart-address-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#1a6b4a" stroke-width="2" width="18" height="18"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </div>
+              <div class="cart-address-info">
+                <span class="cart-address-type">Home</span>
+                <p class="cart-address-text" id="savedAddressText"></p>
+              </div>
+              <button class="cart-address-edit" id="btnEditAddress">Edit</button>
+            </div>
+            <div class="cart-address-form" id="addressForm">
+              <input type="text" id="addrLine" class="cart-input" placeholder="House / Flat / Street" />
+              <input type="text" id="addrArea" class="cart-input" placeholder="Area / Landmark" />
+              <div class="cart-input-row">
+                <input type="text" id="addrCity" class="cart-input" placeholder="City" />
+                <input type="text" id="addrPin" class="cart-input" placeholder="PIN Code" maxlength="6" />
+              </div>
+              <button class="cart-btn-save" id="btnSaveAddress">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+                Save Address
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Coupon / Offers -->
+        <div class="cart-section cart-section-coupon">
+          <div class="cart-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            Coupons &amp; Offers
+          </div>
+          <div class="cart-section-body">
+            <div class="cart-coupon-input-wrap" id="couponInputWrap">
+              <input type="text" id="couponInput" class="cart-input cart-coupon-input" placeholder="Enter coupon code" />
+              <button class="cart-coupon-apply" id="btnApplyCoupon">Apply</button>
+            </div>
+            <div class="cart-coupon-applied" id="couponApplied" style="display:none;">
+              <div class="cart-coupon-tag">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span id="couponCodeText"></span>
+                <span id="couponDiscountText"></span>
+              </div>
+              <button class="cart-coupon-remove" id="btnRemoveCoupon">&times;</button>
+            </div>
+            <p class="cart-coupon-error" id="couponError"></p>
+            <div class="cart-coupon-offers">
+              <p class="cart-coupon-offers-title">Available Offers</p>
+              <div class="cart-coupon-offer" data-code="WELCOME10">
+                <span class="offer-badge offer-badge-pct">10%</span>
+                <div class="offer-info">
+                  <span class="offer-code">WELCOME10</span>
+                  <span class="offer-desc">10% off on first order</span>
+                </div>
+                <button class="offer-tap">Tap</button>
+              </div>
+              <div class="cart-coupon-offer" data-code="RICE50">
+                <span class="offer-badge offer-badge-flat">&#8377;50</span>
+                <div class="offer-info">
+                  <span class="offer-code">RICE50</span>
+                  <span class="offer-desc">Flat &#8377;50 off above &#8377;500</span>
+                </div>
+                <button class="offer-tap">Tap</button>
+              </div>
+              <div class="cart-coupon-offer" data-code="FREEDELIVERY">
+                <span class="offer-badge offer-badge-free">FREE</span>
+                <div class="offer-info">
+                  <span class="offer-code">FREEDELIVERY</span>
+                  <span class="offer-desc">Free delivery above &#8377;1,000</span>
+                </div>
+                <button class="offer-tap">Tap</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Fee Breakdown -->
+        <div class="cart-section cart-section-fees">
+          <div class="cart-section-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/></svg>
+            Bill Details
+          </div>
+          <div class="cart-section-body">
+            <div class="cart-fee-row"><span>Item Total</span><span id="feeSubtotal">&#8377;0</span></div>
+            <div class="cart-fee-row cart-fee-discount" id="feeDiscountRow" style="display:none;"><span>Coupon Discount</span><span id="feeDiscount">-&#8377;0</span></div>
+            <div class="cart-fee-row"><span>Packaging Fee</span><span id="feePackage">&#8377;0</span></div>
+            <div class="cart-fee-row"><span>Delivery Fee</span><span id="feeDelivery">&#8377;0</span></div>
+            <div class="cart-fee-row"><span>Commission</span><span id="feeCommission">&#8377;0</span></div>
+            <div class="cart-fee-row"><span>GST (5%)</span><span id="feeGST">&#8377;0</span></div>
+            <div class="cart-fee-row cart-fee-total"><span>Grand Total</span><span id="cartTotalAmount">&#8377;0</span></div>
+          </div>
+        </div>
+
+      </div><!-- /.cart-sidebar-footer -->
+    </div><!-- /.cart-scroll-area -->
+
+    <!-- Sticky bottom: payment buttons -->
+    <div class="cart-payment-bar" id="cartPaymentBar" style="display:none;">
+      <div class="cart-payment-summary">
+        <span class="cart-payment-label">Total</span>
+        <span class="cart-payment-amount" id="cartPayTotal">&#8377;0</span>
+      </div>
+      <div class="cart-payment-buttons">
+        <button class="btn-pay btn-razorpay" id="btnRazorpay" title="Pay with Razorpay">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M3 10h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8zm0-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2H3V6z"/></svg>
+          Razorpay
+        </button>
+        <button class="btn-pay btn-upi" id="btnUPI" title="Scan QR & Pay">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zm8-2v8h8V3h-8zm6 6h-4V5h4v4zM3 21h8v-8H3v8zm2-6h4v4H5v-4z"/></svg>
+          UPI / QR
+        </button>
+        <a class="btn-pay btn-whatsapp" href="#" target="_blank" rel="noopener" title="Order via WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ══ Toast ══════════════════════════════════════════════ -->
+  <!-- ══ 24/7 Support FAB ════════════════════════════════════ -->
+  <button class="support-fab" id="supportFab" aria-label="Customer Support">
+    <span class="support-badge-24">24/7</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="26" height="26"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+  </button>
+  <div class="support-popup" id="supportPopup">
+    <div class="support-popup-header">
+      <h4>Customer Support</h4>
+      <span class="support-24-pill">Available 24/7</span>
+      <button class="support-popup-close" id="supportClose">&times;</button>
+    </div>
+    <div class="support-popup-body">
+      <a href="tel:+919999999999" class="support-option">
+        <div class="support-option-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="support-option-text">
+          <span>Call Us</span>
+          <small>+91 99999 99999</small>
+        </div>
+      </a>
+      <a href="https://wa.me/919999999999" target="_blank" rel="noopener" class="support-option">
+        <div class="support-option-icon support-option-icon-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        </div>
+        <div class="support-option-text">
+          <span>WhatsApp</span>
+          <small>Instant chat support</small>
+        </div>
+      </a>
+      <a href="mailto:support@swarnadhanya.com" class="support-option">
+        <div class="support-option-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="support-option-text">
+          <span>Email</span>
+          <small>support@swarnadhanya.com</small>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- ══ Main Page ══════════════════════════════════════════ -->
+  <div id="page">
+
+    <!-- ── Hero Parallax Scene ────────────────────────────── -->
+    <section class="section-hero" id="hero" aria-label="Hero scene">
+      <div class="hero-scene">
+
+        <img class="layer-01"
+          src="assets/images/639d6ed3598a9c40f9a5d680_hero-01.png"
+          alt="" loading="eager" />
+
+        <img class="hero-layer layer-02"
+          src="assets/images/639d6ed3bcb1918d5dd3608d_hero-02.png"
+          alt="" loading="eager"
+          data-parallax="4" data-parallax-axis="both" />
+
+        <img class="hero-layer layer-03"
+          src="assets/images/639d6ed37a191cf21fca9159_hero-03.png"
+          alt="" loading="eager"
+          data-parallax="6" data-parallax-axis="both" />
+
+        <img class="hero-layer layer-04"
+          src="assets/images/639d6ed36affc061a2524188_hero-04.png"
+          alt="" loading="eager"
+          data-parallax="8" data-parallax-axis="both" />
+
+        <img class="hero-layer layer-05"
+          src="assets/images/639d6ed36affc011b052418a_hero-05.png"
+          alt="" loading="eager"
+          data-parallax="10" data-parallax-axis="both" />
+
+        <img class="hero-layer layer-06"
+          src="assets/images/639d6ed35158510034bf8a33_hero-06.png"
+          alt="" loading="eager"
+          data-parallax="12" data-parallax-axis="both" />
+
+        <img class="hero-layer layer-c1"
+          src="assets/images/639d6ed3882c7f5fe64bf2fe_hero-cloud1.png"
+          alt="" loading="eager"
+          data-parallax="5" data-parallax-axis="x" />
+
+        <img class="hero-layer layer-c2"
+          src="assets/images/639d6ed3598a9cf952a5d681_hero-cloud2.png"
+          alt="" loading="eager"
+          data-parallax="9" data-parallax-axis="x" />
+
+        <img class="hero-layer layer-c3"
+          src="assets/images/639d6ed336cbb3ecdd8978a8_hero-cloud3.png"
+          alt="" loading="eager"
+          data-parallax="13" data-parallax-axis="x" />
+
+        <img class="hero-layer layer-c4"
+          src="assets/images/639d6ed3bf9aaf762de4bde4_hero-cloud4.png"
+          alt="" loading="eager"
+          data-parallax="17" data-parallax-axis="x" />
+
+        <img class="hero-layer layer-c5"
+          src="assets/images/639d6ed38defc05f3ac4f408_hero-cloud5.png"
+          alt="" loading="eager"
+          data-parallax="21" data-parallax-axis="x" />
+
+        <img class="hero-layer layer-c6"
+          src="assets/images/639d6ed3e9b474918e176deb_hero-cloud6.png"
+          alt="" loading="eager"
+          data-parallax="25" data-parallax-axis="x" />
+
+        <img class="hero-layer layer-c7"
+          src="assets/images/639d6ed39835782b05d9c892_hero-cloud7.png"
+          alt="" loading="eager"
+          data-parallax="29" data-parallax-axis="x" />
+
+        <img class="hero-layer layer-c8"
+          src="assets/images/639d6ed3caead8945493f05f_hero-cloud8.png"
+          alt="" loading="eager"
+          data-parallax="33" data-parallax-axis="x" />
+
+        <img class="hero-layer layer-07"
+          src="assets/images/639d6ed37a191c368bca9158_hero-07.png"
+          alt="" loading="eager"
+          data-parallax="14" data-parallax-axis="both" />
+
+        <img class="hero-layer layer-08"
+          src="assets/images/639d6ed36949fbbe789ed35f_hero-08.png"
+          alt="" loading="eager"
+          data-parallax="18" data-parallax-axis="both" />
+
+        <img class="hero-layer layer-09"
+          src="assets/images/639d6ed36949fb84ec9ed360_hero-09.png"
+          alt="" loading="eager"
+          data-parallax="22" data-parallax-axis="both" />
+
+        <img class="hero-layer layer-10"
+          src="assets/images/639d6ed366f416b50ef4198f_hero-10.png"
+          alt="" loading="eager"
+          data-parallax="26" data-parallax-axis="both" />
+
+        <img class="hero-layer layer-11"
+          src="assets/images/639d6ed3bcb191c41dd36090_hero-11.png"
+          alt="" loading="eager"
+          data-parallax="30" data-parallax-axis="both" />
+
+        <!-- Center product auto-slider — sits on layer-11 -->
+        <div class="hero-product-slider hero-layer"
+          data-parallax="32" data-parallax-axis="both"
+          id="heroProductSlider">
+          <div class="hps-track">
+            <div class="hps-slide active">
+              <img src="assets/images/01.png" alt="Premium Idly Rice" class="hps-img" />
+            </div>
+            <div class="hps-slide">
+              <img src="assets/images/02.png" alt="Deluxe Ponni Rice" class="hps-img" />
+            </div>
+            <div class="hps-slide">
+              <img src="assets/images/03.png" alt="Ponni Rice" class="hps-img" />
+            </div>
+          </div>
+          <div class="hps-dots">
+            <span class="hps-dot active"></span>
+            <span class="hps-dot"></span>
+            <span class="hps-dot"></span>
+          </div>
+          <div class="hps-progress">
+            <div class="hps-progress-bar"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Hero overlay text -->
+      <div class="hero-overlay">
+        <img src="assets/images/logo-web.png" alt="Swarna Dhanya" class="hero-logo" />
+        <h1 class="hero-title">SWARNA DHANYA</h1>
+        <p class="hero-tagline">"A Legacy of Golden Harvests"</p>
+      </div>
+    </section>
+
+    <!-- ── Trust Section ───────────────────────────────────── -->
+    <section class="section-trust" id="trust">
+      <div class="trust-inner">
+
+        <!-- Trust Stats -->
+        <div class="trust-stats reveal">
+          <div class="trust-stat">
+            <span class="trust-stat-number" data-count="10000">0</span><span class="trust-stat-suffix">+</span>
+            <span class="trust-stat-label">Happy Customers</span>
+          </div>
+          <div class="trust-stat">
+            <span class="trust-stat-number" data-count="15">0</span><span class="trust-stat-suffix">+</span>
+            <span class="trust-stat-label">Years of Experience</span>
+          </div>
+          <div class="trust-stat">
+            <span class="trust-stat-number" data-count="3">0</span>
+            <span class="trust-stat-label">Premium Varieties</span>
+          </div>
+          <div class="trust-stat">
+            <span class="trust-stat-number" data-count="50">0</span><span class="trust-stat-suffix">+</span>
+            <span class="trust-stat-label">Cities Served</span>
+          </div>
+        </div>
+
+        <!-- Certification Badges -->
+        <div class="trust-badges reveal" data-delay="150">
+          <div class="trust-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            <span>ISO 22000</span>
+          </div>
+          <div class="trust-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span>HACCP</span>
+          </div>
+          <div class="trust-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>GMP</span>
+          </div>
+          <div class="trust-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path d="M3 21h18M3 7v1a3 3 0 0 0 6 0V7m0 0v1a3 3 0 0 0 6 0V7m0 0v1a3 3 0 0 0 6 0V7M3 7l1.5-4h15L21 7"/><path d="M5 21V10.85M19 21V10.85"/></svg>
+            <span>Made in India</span>
+          </div>
+        </div>
+
+        <!-- Customer Testimonials -->
+        <div class="trust-testimonials reveal" data-delay="300">
+          <h3 class="trust-testimonials-title">What Our Customers Say</h3>
+          <div class="testimonial-carousel" id="testimonialCarousel">
+            <div class="testimonial-track" id="testimonialTrack">
+
+              <div class="testimonial-card">
+                <div class="testimonial-stars">
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                </div>
+                <p class="testimonial-text">"Best quality rice we've ever bought. The idly rice makes perfectly soft idlies every time!"</p>
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">R</div>
+                  <div><strong>Ramesh K.</strong><br/><small>Chennai</small></div>
+                </div>
+              </div>
+
+              <div class="testimonial-card">
+                <div class="testimonial-stars">
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                </div>
+                <p class="testimonial-text">"We switched to Swarna Dhanya Ponni rice 2 years ago. The taste and aroma are unmatched. Highly recommend!"</p>
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">P</div>
+                  <div><strong>Priya S.</strong><br/><small>Bangalore</small></div>
+                </div>
+              </div>
+
+              <div class="testimonial-card">
+                <div class="testimonial-stars">
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                </div>
+                <p class="testimonial-text">"Excellent packaging, on-time delivery, and premium quality. My family loves this rice for everyday cooking."</p>
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">A</div>
+                  <div><strong>Anitha M.</strong><br/><small>Coimbatore</small></div>
+                </div>
+              </div>
+
+              <div class="testimonial-card">
+                <div class="testimonial-stars">
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                </div>
+                <p class="testimonial-text">"Running a restaurant, consistency matters. Swarna Dhanya delivers the same great quality every single batch."</p>
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">V</div>
+                  <div><strong>Vijay R.</strong><br/><small>Madurai</small></div>
+                </div>
+              </div>
+
+              <div class="testimonial-card">
+                <div class="testimonial-stars">
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="#b8860b" width="16" height="16"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.28l-4.77 2.44.91-5.33L2.27 6.62l5.34-.78L10 1z"/></svg>
+                </div>
+                <p class="testimonial-text">"Ordered online, received in 3 days. Fresh and well-packed. Will definitely order again. Great value for money!"</p>
+                <div class="testimonial-author">
+                  <div class="testimonial-avatar">S</div>
+                  <div><strong>Suresh D.</strong><br/><small>Hyderabad</small></div>
+                </div>
+              </div>
+
+            </div>
+            <div class="testimonial-dots" id="testimonialDots"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Products Section ──────────────────────────────── -->
+    <section class="section-products" id="products">
+      <div class="grain-particles" id="grainParticles"></div>
+      <div class="section-header reveal">
+        <h2 class="section-title">Our Products</h2>
+        <p class="section-subtitle">Wide range of premium rice varieties — from its origin</p>
+      </div>
+
+      <div class="products-grid">
+
+        <!-- Product 1 -->
+        <div class="product-card reveal" data-delay="0" data-anim="float" data-cursor-fx="magnetic">
+          <div class="product-img-wrap">
+            <img src="assets/images/01.png" alt="Premium Idly Rice 5KG" loading="lazy" />
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Premium Idly Rice</h3>
+            <p class="product-weight">Net Weight: 5 KG</p>
+            <p class="product-price">&#8377;320</p>
+            <p class="product-desc">Specially selected for soft, fluffy idlies. Premium quality parboiled rice.</p>
+            <button class="btn-add-cart" data-product="Premium Idly Rice" data-weight="5KG" data-price="320" data-img="assets/images/01.png">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card reveal" data-delay="150" data-anim="swing" data-cursor-fx="elastic">
+          <div class="product-img-wrap">
+            <img src="assets/images/02.png" alt="Deluxe Ponni Rice 25KG" loading="lazy" />
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Deluxe Ponni Rice</h3>
+            <p class="product-weight">Net Weight: 25 KG</p>
+            <p class="product-price">&#8377;1,250</p>
+            <p class="product-desc">Premium deluxe ponni rice with golden grain quality. Perfect for daily cooking.</p>
+            <button class="btn-add-cart" data-product="Deluxe Ponni Rice" data-weight="25KG" data-price="1250" data-img="assets/images/02.png">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card reveal" data-delay="300" data-anim="pulse" data-cursor-fx="tilt-drift">
+          <div class="product-img-wrap">
+            <img src="assets/images/03.png" alt="Prime Choice Ponni Rice 25KG" loading="lazy" />
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Prime Choice Ponni Rice</h3>
+            <p class="product-weight">Net Weight: 25 KG</p>
+            <p class="product-price">&#8377;1,100</p>
+            <p class="product-desc">Prime choice ponni rice — certified quality with 6 months paddy age. HACCP & ISO certified.</p>
+            <button class="btn-add-cart" data-product="Prime Choice Ponni Rice" data-weight="25KG" data-price="1100" data-img="assets/images/03.png">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Delivery Contact Section ────────────────────────── -->
+    <section class="section-delivery" id="delivery">
+      <div class="delivery-inner">
+        <div class="section-header reveal">
+          <h2 class="section-title">Delivery &amp; Contact</h2>
+          <p class="section-subtitle">Fast &amp; reliable delivery to your doorstep</p>
+        </div>
+        <div class="delivery-grid">
+          <div class="delivery-card reveal" data-delay="0">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <h3>Call for Delivery</h3>
+            <p><a href="tel:+919999999999">+91 99999 99999</a></p>
+            <span class="delivery-badge">Direct Line</span>
+          </div>
+          <div class="delivery-card reveal" data-delay="150">
+            <div class="delivery-icon delivery-icon-wa">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            </div>
+            <h3>WhatsApp Order</h3>
+            <p><a href="https://wa.me/919999999999" target="_blank" rel="noopener">Chat &amp; Order</a></p>
+            <span class="delivery-badge">Instant Reply</span>
+          </div>
+          <div class="delivery-card reveal" data-delay="300">
+            <div class="delivery-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3>Delivery Areas</h3>
+            <p>Pan India delivery<br/>Express within Tamil Nadu</p>
+            <span class="delivery-badge">2–5 Days</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Inquiry Section ───────────────────────────────── -->
+    <section class="section-inquiry" id="inquiry">
+      <div class="inquiry-inner">
+        <div class="inquiry-info reveal">
+          <h2 class="section-title">Send Us an Inquiry</h2>
+          <p class="inquiry-text">
+            Interested in our rice products? Whether you're a wholesaler, retailer, or looking for bulk orders — we'd love to hear from you.
+          </p>
+          <div class="inquiry-highlights">
+            <div class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>ISO 22000 Certified</span>
+            </div>
+            <div class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>HACCP Certified</span>
+            </div>
+            <div class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>GMP Certified</span>
+            </div>
+            <div class="highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Quality Product of India</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="inquiry-form reveal" id="inquiryForm" data-delay="150">
+          <div class="form-group">
+            <label for="inq-name">Full Name</label>
+            <input type="text" id="inq-name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inq-email">Email</label>
+              <input type="email" id="inq-email" name="email" placeholder="your@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="inq-phone">Phone</label>
+              <input type="tel" id="inq-phone" name="phone" placeholder="+91 00000 00000" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="inq-product">Product Interest</label>
+            <select id="inq-product" name="product">
+              <option value="">Select a product</option>
+              <option value="Premium Idly Rice">Premium Idly Rice</option>
+              <option value="Deluxe Ponni Rice">Deluxe Ponni Rice</option>
+              <option value="Prime Choice Ponni Rice">Prime Choice Ponni Rice</option>
+              <option value="All Products">All Products</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inq-message">Message</label>
+            <textarea id="inq-message" name="message" rows="4" placeholder="Tell us about your requirements..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send Inquiry
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ── Contact Section ───────────────────────────────── -->
+    <section class="section-contact" id="contact">
+      <div class="contact-inner">
+        <div class="section-header reveal">
+          <h2 class="section-title section-title--light">Get in Touch</h2>
+          <p class="section-subtitle section-subtitle--light">We're here to help with your rice sourcing needs</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card reveal" data-delay="0">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <h3>Phone</h3>
+            <p><a href="tel:+919999999999">+91 99999 99999</a></p>
+          </div>
+
+          <div class="contact-card reveal" data-delay="150">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <h3>Email</h3>
+            <p><a href="mailto:contact@swarnadhanya.com">contact@swarnadhanya.com</a></p>
+          </div>
+
+          <div class="contact-card reveal" data-delay="300">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <h3>Address</h3>
+            <p>Swarna Dhanya<br/>Tamil Nadu, India</p>
+          </div>
+
+          <div class="contact-card reveal" data-delay="450">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <h3>WhatsApp</h3>
+            <p><a href="https://wa.me/919999999999" target="_blank" rel="noopener">Chat with us</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Footer ─────────────────────────────────────────── -->
+    <footer class="section-footer">
+      <img
+        class="footer-bg-img"
+        src="assets/images/607bec7082b4503ba4bea849_bg-footer.png"
+        alt=""
+        loading="eager"
+      />
+
+      <div class="footer-inner">
+        <img src="assets/images/logo-web.png" alt="Swarna Dhanya" class="footer-logo" />
+        <h2 class="footer-heading">SWARNA DHANYA</h2>
+        <p class="footer-tagline">"A Legacy of Golden Harvests"</p>
+
+        <nav class="footer-nav">
+          <a href="#hero">Home</a>
+          <a href="#products">Products</a>
+          <a href="#inquiry">Inquiry</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <nav class="footer-legal">
+          <a href="#" id="privacyLink">Privacy Policy</a>
+          <span class="footer-legal-sep">|</span>
+          <a href="#" id="termsLink">Terms &amp; Conditions</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="social-row">
+          <a class="social-link" href="#" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M4.98 3.5A2.49 2.49 0 0 1 7.5 6a2.49 2.49 0 0 1-2.52 2.5A2.49 2.49 0 0 1 2.5 6 2.49 2.49 0 0 1 4.98 3.5zM3 9h4v12H3zm7.5 0H14v1.65c.55-.98 1.9-1.95 3.5-1.95 3.7 0 4.5 2.44 4.5 5.61V21h-4v-5.98c0-1.43-.03-3.27-2-3.27-2 0-2.3 1.56-2.3 3.17V21H10.5z"/></svg>
+          </a>
+          <a class="social-link" href="#" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.975.975 1.246 2.242 1.308 3.608.058 1.265.069 1.645.069 4.851s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.975.975-2.242 1.246-3.608 1.308-1.265.058-1.645.069-4.85.069s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308C2.497 19.467 2.226 18.2 2.163 16.834 2.106 15.57 2.094 15.19 2.094 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608C4.447 2.567 5.714 2.296 7.08 2.234 8.346 2.175 8.727 2.163 12 2.163zm0-2.163C8.741 0 8.333.013 7.053.072 5.77.131 4.6.425 3.625 1.4 2.65 2.375 2.355 3.545 2.296 4.828 2.237 6.108 2.224 6.516 2.224 12s.013 5.892.072 7.172c.059 1.283.353 2.453 1.328 3.428.975.975 2.145 1.27 3.428 1.328C8.333 23.987 8.741 24 12 24s3.667-.013 4.947-.072c1.283-.059 2.453-.353 3.428-1.328.975-.975 1.27-2.145 1.328-3.428.059-1.28.072-1.688.072-7.172s-.013-5.892-.072-7.172c-.059-1.283-.353-2.453-1.328-3.428C19.4.425 18.23.131 16.947.072 15.667.013 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
+          </a>
+          <a class="social-link" href="#" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.03 4.388 11.027 10.125 11.927v-8.434H7.078v-3.493h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.493h-2.796v8.434C19.612 23.1 24 18.103 24 12.073z"/></svg>
+          </a>
+          <a class="social-link" href="https://wa.me/919999999999" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          </a>
+        </div>
+
+        <p class="footer-copy">
+          &copy; <span id="year"></span> Swarna Dhanya. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+  </div><!-- /#page -->
+
+  <!-- UPI QR Code Modal -->
+  <div class="qr-modal-overlay" id="qrModal">
+    <div class="qr-modal">
+      <button class="qr-modal-close" id="qrClose">&times;</button>
+      <h3 class="qr-modal-title">Scan to Pay via UPI</h3>
+      <div class="qr-modal-amount" id="qrAmount">&#8377;0</div>
+      <div class="qr-modal-img-wrap">
+        <img id="qrImage" src="" alt="UPI QR Code" class="qr-modal-img" />
+      </div>
+      <p class="qr-modal-upi-id">UPI ID: <strong>merchant@upi</strong></p>
+      <p class="qr-modal-hint">Scan this QR code with any UPI app<br>(Google Pay, PhonePe, Paytm, etc.)</p>
+      <a class="qr-modal-link" id="qrUpiLink" href="#">Open in UPI App</a>
+      <button class="qr-modal-done" id="qrDone">I've completed the payment</button>
+    </div>
+  </div>
+
+  <!-- ══ Privacy Policy Modal ═══════════════════════════════ -->
+  <div class="legal-modal-overlay" id="privacyModal">
+    <div class="legal-modal">
+      <div class="legal-modal-header">
+        <h2>Privacy Policy</h2>
+        <button class="legal-modal-close" id="privacyClose">&times;</button>
+      </div>
+      <div class="legal-modal-body">
+        <p><em>Last updated: April 2026</em></p>
+
+        <h3>1. Introduction</h3>
+        <p>Swarna Dhanya ("we", "our", "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website and place orders.</p>
+
+        <h3>2. Information We Collect</h3>
+        <p>We may collect the following information:</p>
+        <ul>
+          <li><strong>Personal Information:</strong> Name, mobile number, email address, and delivery address provided during login, checkout, or inquiry.</li>
+          <li><strong>Payment Information:</strong> Payment details are processed securely through Razorpay and UPI gateways. We do not store your card or bank details.</li>
+          <li><strong>Device Information:</strong> Browser type, device type, and IP address for analytics and security purposes.</li>
+        </ul>
+
+        <h3>3. How We Use Your Information</h3>
+        <ul>
+          <li>Process and deliver your orders</li>
+          <li>Send order confirmations and delivery updates via WhatsApp or SMS</li>
+          <li>Respond to inquiries and provide customer support</li>
+          <li>Improve our website and services</li>
+        </ul>
+
+        <h3>4. Local Storage &amp; Cookies</h3>
+        <p>Our website uses browser local storage to save your cart items, delivery address, applied coupons, and login session. This data stays on your device and is not transmitted to any server. You can clear this data at any time through your browser settings.</p>
+
+        <h3>5. Third-Party Services</h3>
+        <ul>
+          <li><strong>Razorpay:</strong> Payment processing. Subject to <a href="https://razorpay.com/privacy/" target="_blank" rel="noopener">Razorpay's Privacy Policy</a>.</li>
+          <li><strong>UPI Payment Gateways:</strong> UPI transactions are processed by your UPI app provider.</li>
+          <li><strong>OpenStreetMap (Nominatim):</strong> Used for address auto-detection. Subject to OpenStreetMap's privacy policy.</li>
+        </ul>
+
+        <h3>6. Data Security</h3>
+        <p>We implement appropriate security measures to protect your personal information. All payment transactions are encrypted and processed through certified payment gateways.</p>
+
+        <h3>7. Your Rights</h3>
+        <p>Under the Information Technology Act, 2000 and applicable Indian data protection laws, you have the right to:</p>
+        <ul>
+          <li>Access your personal data</li>
+          <li>Request correction of inaccurate data</li>
+          <li>Request deletion of your data</li>
+          <li>Withdraw consent for data processing</li>
+        </ul>
+
+        <h3>8. Changes to This Policy</h3>
+        <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated revision date.</p>
+
+        <h3>9. Contact Us</h3>
+        <p>For privacy-related queries, contact us at:<br/>
+        Email: <a href="mailto:support@swarnadhanya.com">support@swarnadhanya.com</a><br/>
+        Phone: <a href="tel:+919999999999">+91 99999 99999</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ Terms & Conditions Modal ═════════════════════════ -->
+  <div class="legal-modal-overlay" id="termsModal">
+    <div class="legal-modal">
+      <div class="legal-modal-header">
+        <h2>Terms &amp; Conditions</h2>
+        <button class="legal-modal-close" id="termsClose">&times;</button>
+      </div>
+      <div class="legal-modal-body">
+        <p><em>Last updated: April 2026</em></p>
+
+        <h3>1. Acceptance of Terms</h3>
+        <p>By accessing and using the Swarna Dhanya website, you agree to be bound by these Terms and Conditions. If you do not agree, please do not use our services.</p>
+
+        <h3>2. Products &amp; Pricing</h3>
+        <ul>
+          <li>All prices are listed in Indian Rupees (INR) and are inclusive of applicable taxes unless stated otherwise.</li>
+          <li>Prices are subject to change without prior notice.</li>
+          <li>Product images are for illustration purposes. Actual packaging may vary slightly.</li>
+          <li>Net weight of products may have a tolerance of +/- 2% as per industry standards.</li>
+        </ul>
+
+        <h3>3. Ordering Process</h3>
+        <p>Orders can be placed through our website cart system, WhatsApp, or by calling our delivery contact number. All orders are subject to availability and confirmation.</p>
+
+        <h3>4. Payment Terms</h3>
+        <ul>
+          <li><strong>Razorpay:</strong> Credit/debit card and net banking payments processed securely via Razorpay.</li>
+          <li><strong>UPI:</strong> Direct UPI payments via QR code scan or UPI app deep links.</li>
+          <li><strong>WhatsApp Orders:</strong> Payment details will be shared upon order confirmation.</li>
+        </ul>
+
+        <h3>5. Delivery Policy</h3>
+        <ul>
+          <li>We deliver across India. Express delivery is available within Tamil Nadu.</li>
+          <li>Standard delivery takes 2–5 business days depending on location.</li>
+          <li>Delivery charges of &#8377;50 apply per order (may be waived with applicable coupons).</li>
+          <li>We are not responsible for delays caused by courier services or force majeure events.</li>
+        </ul>
+
+        <h3>6. Returns &amp; Refunds</h3>
+        <ul>
+          <li>If you receive a damaged or incorrect product, contact us within 24 hours of delivery with photographic evidence.</li>
+          <li>Refunds will be processed within 7–10 business days to the original payment method.</li>
+          <li>Returns due to change of mind are not accepted for food products due to hygiene regulations.</li>
+        </ul>
+
+        <h3>7. Cancellation Policy</h3>
+        <p>Orders can be cancelled before dispatch by contacting our support team. Once dispatched, cancellation is not possible.</p>
+
+        <h3>8. Limitation of Liability</h3>
+        <p>Swarna Dhanya shall not be liable for any indirect, incidental, or consequential damages arising from the use of our products or services, to the maximum extent permitted by law.</p>
+
+        <h3>9. Intellectual Property</h3>
+        <p>All content on this website — including logos, images, text, and design — is the property of Swarna Dhanya and is protected under Indian copyright and trademark laws.</p>
+
+        <h3>10. Governing Law</h3>
+        <p>These terms shall be governed by and construed in accordance with the laws of India. Any disputes shall be subject to the exclusive jurisdiction of the courts in Tamil Nadu.</p>
+
+        <h3>11. Contact</h3>
+        <p>For questions regarding these terms, contact us at:<br/>
+        Email: <a href="mailto:support@swarnadhanya.com">support@swarnadhanya.com</a><br/>
+        Phone: <a href="tel:+919999999999">+91 99999 99999</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ Login Modal ═══════════════════════════════════════ -->
+  <div class="login-modal-overlay" id="loginModal">
+    <div class="login-modal">
+      <button class="login-modal-close" id="loginClose">&times;</button>
+      <!-- Step 1: Phone -->
+      <div class="login-step" id="loginStepPhone">
+        <div class="login-logo">
+          <img src="assets/images/logo-web.png" alt="Swarna Dhanya" width="48" />
+        </div>
+        <h3>Login / Sign Up</h3>
+        <p>Enter your mobile number to continue</p>
+        <div class="login-phone-wrap">
+          <span class="login-prefix">+91</span>
+          <input type="tel" id="loginPhone" maxlength="10" placeholder="Enter mobile number" autocomplete="tel" />
+        </div>
+        <button class="login-submit" id="loginSendOtp">Send OTP</button>
+        <p class="login-terms-note">By continuing, you agree to our <a href="#" class="login-terms-trigger">Terms</a> &amp; <a href="#" class="login-privacy-trigger">Privacy Policy</a></p>
+      </div>
+      <!-- Step 2: OTP -->
+      <div class="login-step" id="loginStepOtp" style="display:none;">
+        <h3>Verify OTP</h3>
+        <p>Enter the 4-digit code sent to <strong id="loginPhoneDisplay"></strong></p>
+        <div class="login-otp-boxes">
+          <input type="tel" class="login-otp-input" maxlength="1" data-otp="0" autocomplete="one-time-code" />
+          <input type="tel" class="login-otp-input" maxlength="1" data-otp="1" />
+          <input type="tel" class="login-otp-input" maxlength="1" data-otp="2" />
+          <input type="tel" class="login-otp-input" maxlength="1" data-otp="3" />
+        </div>
+        <button class="login-submit" id="loginVerifyOtp">Verify &amp; Login</button>
+        <p class="login-resend" id="loginResend">Resend OTP in <span id="loginResendTimer">30</span>s</p>
+        <button class="login-resend-btn" id="loginResendBtn" style="display:none;">Resend OTP</button>
+        <button class="login-change-phone" id="loginChangePhone">Change number</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="assets/main.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+</body>
+</html>
